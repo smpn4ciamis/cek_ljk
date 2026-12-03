@@ -273,7 +273,7 @@
               <input type="number" id="cfgJumlahSoal" min="1" max="50" value="40" oninput="saveSettings()" class="w-full px-2.5 py-2.5 rounded-xl border border-indigo-300 bg-indigo-50/30 text-sm font-mono font-extrabold text-indigo-900 text-center focus:ring-2 focus:ring-indigo-500 outline-none" />
             </div>
             <div>
-              <label for="cfgKKM" class="block text-xs font-bold text-slate-700 mb-1.5">KKM</label>
+              <label for="cfgKKM" class="block text-xs font-bold text-slate-700 mb-1.5">KKTP</label>
               <input type="number" id="cfgKKM" min="0" max="100" value="75" oninput="saveSettings()" class="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold text-center focus:ring-2 focus:ring-indigo-500 outline-none" />
             </div>
           </div>
@@ -451,7 +451,10 @@
                     type="text"
                     id="rapidKeyboardBox"
                     autocomplete="off"
-                    placeholder="Ketik A/B/C/D (atau 1/2/3/4), 0=Kosong, Enter=Next..."
+                    autocorrect="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    placeholder="Ketik huruf A/B/C/D berurutan (- atau 0 = Kosong, Enter = Next)..."
                     class="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-indigo-200 focus:border-indigo-600 bg-indigo-50/30 focus:bg-white text-xs sm:text-sm font-mono uppercase tracking-wider outline-none transition"
                   />
                 </div>
@@ -873,253 +876,193 @@
           </button>
         </div>
 
-        <!-- Tombol Lanjut Siswa Berikutnya -->
-        <button type="button" onclick="thumbPadNextStudent()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2 transition">
-          <span>Simpan & Lanjut Siswa Berikutnya</span>
-          <i class="ph-bold ph-arrow-right text-base"></i>
-        </button>
+        <!-- Tombol Simpan Jawaban & Siswa Berikutnya (Dipisah) -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="thumbPadSaveAnswers()" class="w-full py-3.5 px-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-1.5 transition">
+            <i class="ph-bold ph-floppy-disk text-base shrink-0"></i>
+            <span>Simpan Jawaban</span>
+          </button>
+          <button type="button" onclick="thumbPadNextStudent()" class="w-full py-3.5 px-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-700 hover:from-indigo-700 hover:to-blue-800 text-white text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-1.5 transition">
+            <span>Siswa Berikutnya</span>
+            <i class="ph-bold ph-arrow-right text-base shrink-0"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL SCAN FOTO LJK (KAMERA / UNGGAH GAMBAR + KALIBRASI 4 SUDUT)      -->
+  <!-- MODAL SCAN FOTO LJK (KAMERA / UNGGAH + KALIBRASI 4 SUDUT MODE KETAT)  -->
   <!-- ===================================================================== -->
-  <div id="scanModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-6xl w-full max-h-[95vh] shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-      <!-- Header Modal Scan -->
-      <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 text-white flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/30 text-amber-300 flex items-center justify-center shrink-0">
-            <i class="ph-duotone ph-scan text-xl"></i>
+  <div id="scanModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-6xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[95vh]">
+      <div class="px-4 py-3 bg-gradient-to-r from-slate-900 to-indigo-950 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <i class="ph-duotone ph-camera text-amber-300 text-lg"></i>
+            <h3 class="font-extrabold text-sm">Scan Foto LJK (Mode Ketat)</h3>
           </div>
-          <div class="min-w-0">
-            <h3 class="font-extrabold text-sm leading-tight truncate">
-              Scan Foto LJK — <span id="scanStudentLabel" class="text-amber-300">-</span>
-            </h3>
-            <p class="text-[11px] text-indigo-200 truncate">
-              Deteksi otomatis tanda silang (X) langsung di browser • Dukung kamera HP & unggah foto
-            </p>
-          </div>
+          <p id="scanStudentLabel" class="text-[11px] text-indigo-200 truncate mt-0.5">-</p>
         </div>
-        <button type="button" onclick="closeScanModal()" class="p-1.5 rounded-xl hover:bg-white/15 transition shrink-0">
-          <i class="ph-bold ph-x text-lg"></i>
-        </button>
-      </div>
-
-      <!-- Toolbar Sumber Gambar & Pengaturan Kertas -->
-      <div class="px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="startScanCamera()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
-            <i class="ph-bold ph-video-camera text-sm"></i>
-            <span>Buka Kamera</span>
-          </button>
-          <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs">
-            <i class="ph-bold ph-image text-sm text-indigo-600"></i>
-            <span>Unggah / Ambil Foto</span>
-            <input type="file" id="scanFileInput" accept="image/*" capture="environment" onchange="handleScanFileUpload(event)" class="hidden" />
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-bold cursor-pointer">
+            <input type="checkbox" checked onchange="toggleScanStrictMode(this.checked)" class="accent-amber-400" />
+            <span>Mode Ketat</span>
           </label>
-          <button type="button" onclick="resetScanCorners()" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold transition flex items-center gap-1">
-            <i class="ph-bold ph-arrows-out-cardinal text-sm"></i>
-            <span>Reset 4 Sudut</span>
+          <button type="button" onclick="closeScanModal()" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+            <i class="ph-bold ph-x text-lg"></i>
           </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <label for="scanPaperCols" class="font-bold text-slate-600">Format Kertas LJK:</label>
-          <select id="scanPaperCols" onchange="analyzeLjkCanvas()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-slate-800 text-xs focus:ring-2 focus:ring-indigo-500 outline-none">
-            <option value="5">5 Kolom (Kertas Cetak 01–50)</option>
-            <option value="4">4 Kolom (Kertas Cetak 01–40)</option>
-          </select>
         </div>
       </div>
 
-      <!-- Konten Utama Modal: Kanvas Kiri + Panel Kalibrasi & Hasil Kanan -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <!-- Area Kanvas / Kamera -->
-        <div class="lg:col-span-8 space-y-2.5">
-          <!-- Mode Kamera Langsung -->
-          <div id="scanCameraWrapper" class="hidden relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800">
-            <video id="scanVideo" autoplay playsinline class="w-full max-h-[55vh] object-contain mx-auto"></video>
-            <!-- Panduan bingkai + garis bantu sejajar kamera -->
-            <div class="pointer-events-none absolute inset-5 sm:inset-8 border-2 border-amber-400/90 rounded-xl flex flex-col justify-between overflow-hidden">
-              <div class="flex justify-between p-1.5">
-                <span class="w-5 h-5 border-t-4 border-l-4 border-emerald-400 rounded-tl-md"></span>
-                <span class="px-2 py-0.5 rounded bg-slate-950/75 text-emerald-300 text-[10px] font-bold">Sejajarkan blok jawaban di dalam bingkai</span>
-                <span class="w-5 h-5 border-t-4 border-r-4 border-emerald-400 rounded-tr-md"></span>
-              </div>
-              <div class="flex-1 grid grid-cols-5 border-y border-dashed border-white/25 mx-2 my-1">
-                <div class="border-r border-dashed border-white/20"></div>
-                <div class="border-r border-dashed border-white/20"></div>
-                <div class="border-r border-dashed border-white/20"></div>
-                <div class="border-r border-dashed border-white/20"></div>
-                <div></div>
-              </div>
-              <div class="flex justify-between items-end p-1.5">
-                <span class="w-5 h-5 border-b-4 border-l-4 border-emerald-400 rounded-bl-md"></span>
-                <span class="px-2.5 py-0.5 rounded-lg bg-slate-950/80 text-amber-200 text-[10px] font-semibold">
-                  Jaga HP sejajar (tidak miring) lalu klik Jepret
-                </span>
-                <span class="w-5 h-5 border-b-4 border-r-4 border-emerald-400 rounded-br-md"></span>
-              </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 flex-1 overflow-y-auto custom-scroll">
+        <!-- Area Foto / Kamera -->
+        <div class="lg:col-span-8 p-4 bg-slate-100 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="startScanCamera()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                <i class="ph-bold ph-video-camera"></i>
+                <span>Buka Kamera</span>
+              </button>
+              <label class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">
+                <i class="ph-bold ph-upload-simple text-indigo-600"></i>
+                <span>Unggah / Ambil Foto</span>
+                <input type="file" accept="image/*" capture="environment" onchange="handleScanFileUpload(event)" class="hidden" />
+              </label>
+              <select id="scanPaperCols" onchange="analyzeLjkCanvas()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 outline-none">
+                <option value="5">Kertas 5 Kolom (01–50)</option>
+                <option value="4">Kertas 4 Kolom (01–40)</option>
+              </select>
             </div>
-            <div class="p-3 bg-slate-900 flex items-center justify-center gap-2.5">
-              <button type="button" onclick="captureFromCamera()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-md transition">
-                <i class="ph-bold ph-aperture text-base"></i>
+            <button type="button" onclick="resetScanCorners()" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 text-[11px] font-bold transition">
+              Reset 4 Sudut
+            </button>
+          </div>
+
+          <!-- Kamera Live -->
+          <div id="scanCameraWrapper" class="hidden relative rounded-xl overflow-hidden bg-slate-950">
+            <video id="scanVideo" autoplay playsinline class="w-full max-h-[55vh] object-contain"></video>
+            <div class="pointer-events-none absolute inset-6 border-2 border-dashed border-emerald-400/80 rounded-lg grid grid-cols-5">
+              <div class="border-r border-emerald-400/30"></div>
+              <div class="border-r border-emerald-400/30"></div>
+              <div class="border-r border-emerald-400/30"></div>
+              <div class="border-r border-emerald-400/30"></div>
+              <div></div>
+            </div>
+            <div class="p-3 bg-slate-900/90 flex items-center justify-center gap-2">
+              <button type="button" onclick="captureFromCamera()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                <i class="ph-bold ph-camera"></i>
                 <span>Jepret Foto LJK</span>
               </button>
-              <button type="button" onclick="stopScanCamera()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">
+              <button type="button" onclick="stopScanCamera()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">
                 Tutup Kamera
               </button>
             </div>
           </div>
 
-          <!-- Placeholder Belum Ada Foto -->
-          <div id="scanEmptyState" class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-8 sm:p-12 text-center space-y-3">
-            <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
-              <i class="ph-duotone ph-camera-plus text-3xl"></i>
-            </div>
-            <div>
-              <div class="text-sm font-extrabold text-slate-800">Belum Ada Foto LJK yang Dimuat</div>
-              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto leading-relaxed">
-                Klik <strong>Buka Kamera</strong> atau <strong>Unggah / Ambil Foto</strong> untuk memotret lembar jawaban siswa. Pastikan kertas rata dan pencahayaan cukup merata.
-              </p>
-            </div>
+          <!-- Empty State -->
+          <div id="scanEmptyState" class="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-8 text-center space-y-2">
+            <i class="ph-duotone ph-scan text-4xl text-indigo-500"></i>
+            <div class="text-sm font-extrabold text-slate-800">Ambil atau Unggah Foto LJK Siswa</div>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+              Geser 4 titik biru (1–4) tepat ke pusat huruf sudut area jawaban. Kaca pembesar otomatis muncul saat menyeret titik sudut.
+            </p>
           </div>
 
-          <!-- Kanvas Interaktif Kalibrasi 4 Sudut -->
+          <!-- Kanvas Kalibrasi -->
           <div id="scanCanvasWrapper" class="hidden space-y-2.5">
-            <div class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-300 select-none touch-none">
-              <canvas id="scanCanvas" class="w-full h-auto block cursor-crosshair touch-none"></canvas>
+            <div class="rounded-xl overflow-hidden bg-slate-900 border border-slate-300 flex items-center justify-center">
+              <canvas id="scanCanvas" class="max-w-full max-h-[52vh] w-auto h-auto touch-none cursor-crosshair"></canvas>
             </div>
 
-            <!-- Kontrol Geser Halus Sudut (Khusus HP agar mudah pas tanpa ketutupan jari) -->
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                <span class="font-bold text-slate-700 mr-1">Geser Halus Sudut:</span>
-                <button type="button" id="nudge-corner-0" onclick="selectCornerForNudge(0)" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-blue-600 text-white text-[11px] transition">1 (01-A)</button>
-                <button type="button" id="nudge-corner-1" onclick="selectCornerForNudge(1)" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-white border border-slate-300 text-slate-700 text-[11px] transition">2 (Kanan-A)</button>
-                <button type="button" id="nudge-corner-2" onclick="selectCornerForNudge(2)" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-white border border-slate-300 text-slate-700 text-[11px] transition">3 (Kanan-B)</button>
-                <button type="button" id="nudge-corner-3" onclick="selectCornerForNudge(3)" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-white border border-slate-300 text-slate-700 text-[11px] transition">4 (10-A)</button>
+            <!-- Kontrol D-Pad Geser Halus Sudut -->
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                <span class="text-[11px] font-bold text-slate-500 mr-1">Geser Halus:</span>
+                <button type="button" id="nudge-corner-0" onclick="selectCornerForNudge(0)" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-blue-600 text-white text-[11px]">S1</button>
+                <button type="button" id="nudge-corner-1" onclick="selectCornerForNudge(1)" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-white border border-slate-300 text-slate-700 text-[11px]">S2</button>
+                <button type="button" id="nudge-corner-2" onclick="selectCornerForNudge(2)" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-white border border-slate-300 text-slate-700 text-[11px]">S3</button>
+                <button type="button" id="nudge-corner-3" onclick="selectCornerForNudge(3)" class="px-2.5 py-1 rounded-lg font-mono font-bold bg-white border border-slate-300 text-slate-700 text-[11px]">S4</button>
               </div>
-              <div class="flex items-center gap-1.5 self-end sm:self-auto">
-                <button type="button" onclick="nudgeSelectedCorner(-1, 0)" class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition" title="Geser Kiri"><i class="ph-bold ph-arrow-left"></i></button>
-                <button type="button" onclick="nudgeSelectedCorner(0, -1)" class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition" title="Geser Atas"><i class="ph-bold ph-arrow-up"></i></button>
-                <button type="button" onclick="nudgeSelectedCorner(0, 1)" class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition" title="Geser Bawah"><i class="ph-bold ph-arrow-down"></i></button>
-                <button type="button" onclick="nudgeSelectedCorner(1, 0)" class="w-8 h-8 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition" title="Geser Kanan"><i class="ph-bold ph-arrow-right"></i></button>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="nudgeSelectedCorner(-1, 0)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">←</button>
+                <button type="button" onclick="nudgeSelectedCorner(0, -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">↑</button>
+                <button type="button" onclick="nudgeSelectedCorner(0, 1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">↓</button>
+                <button type="button" onclick="nudgeSelectedCorner(1, 0)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">→</button>
               </div>
             </div>
 
-            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-[11px] text-indigo-900 flex items-start gap-2">
-              <i class="ph-fill ph-magnifying-glass-plus text-indigo-600 text-sm shrink-0 mt-0.5"></i>
-              <span>
-                <strong>Kaca Pembesar Aktif:</strong> Saat Anda menyeret titik sudut <strong>(1–4)</strong>, kaca pembesar muncul otomatis di pojok atas agar pas tepat di tengah huruf. Anda juga bisa <strong>mengetuk langsung nomor soal di foto</strong> untuk mengecek/memperbaiki jawaban yang kurang pas.
-              </span>
+            <!-- Slider Kalibrasi -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-white border border-slate-200 text-[11px]">
+              <div>
+                <div class="flex justify-between font-bold text-slate-600 mb-1">
+                  <span>Sensitivitas</span>
+                  <span id="scanSensVal" class="font-mono text-indigo-700">60</span>
+                </div>
+                <input type="range" id="scanSensitivity" min="15" max="90" value="60" oninput="analyzeLjkCanvas()" class="w-full accent-indigo-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold text-slate-600 mb-1">
+                  <span>Jarak Kolom</span>
+                  <span id="scanGapVal" class="font-mono text-indigo-700">2.3</span>
+                </div>
+                <input type="range" id="scanColGap" min="1.0" max="4.5" step="0.1" value="2.3" oninput="analyzeLjkCanvas()" class="w-full accent-indigo-600" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold text-slate-600 mb-1">
+                  <span>Area Baca</span>
+                  <span id="scanRadVal" class="font-mono text-indigo-700">10 px</span>
+                </div>
+                <input type="range" id="scanRadius" min="4" max="24" value="10" oninput="analyzeLjkCanvas()" class="w-full accent-indigo-600" />
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Panel Kontrol & Pratinjau Hasil Deteksi -->
-        <div class="lg:col-span-4 space-y-3">
-          <!-- Kotak Verifikasi & Zoom Baris Soal (Muncul untuk koreksi nomor yang ragu/diklik) -->
-          <div id="scanInspectBox" class="hidden p-3.5 rounded-2xl bg-amber-50/90 border-2 border-amber-400 space-y-2.5 shadow-xs">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span id="scanInspectNoBadge" class="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-mono text-xs font-extrabold">NO. 01</span>
-                <span id="scanInspectStatusText" class="text-[11px] font-bold text-amber-900">Perlu Cek Manual</span>
-              </div>
-              <button type="button" onclick="jumpToNextFlaggedQuestion()" class="px-2 py-1 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-[10px] font-bold text-amber-900 transition">
-                Ragu Berikutnya →
-              </button>
+        <!-- Panel Kanan: Verifikasi Zoom & Hasil Deteksi -->
+        <div class="lg:col-span-4 p-4 bg-white flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-slate-800">
+              Terbaca: <span id="scanDetectedSummary" class="font-mono text-indigo-700">0/40</span>
             </div>
-            <!-- Zoom Potongan Foto Asli Baris Soal Tersebut -->
-            <div class="rounded-xl overflow-hidden bg-slate-900 border border-amber-300">
-              <canvas id="scanRowZoomCanvas" width="320" height="72" class="w-full h-16 object-contain block"></canvas>
+            <span id="scanAmbiguousSummary" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Menunggu Foto</span>
+          </div>
+
+          <div id="scanFlagBanner" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2">
+            <span id="scanFlagBannerText" class="text-[11px] font-bold text-amber-900"></span>
+            <button type="button" onclick="jumpToNextFlaggedQuestion()" class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold shrink-0">
+              Cek Ragu
+            </button>
+          </div>
+
+          <!-- Kotak Zoom Verifikasi Baris Soal -->
+          <div id="scanInspectBox" class="hidden p-3 rounded-xl bg-cyan-50/70 border border-cyan-300 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span id="scanInspectNoBadge" class="px-2 py-0.5 rounded bg-cyan-700 text-white font-mono font-bold">NO. 01</span>
+              <span id="scanInspectStatusText" class="text-[11px] font-bold text-cyan-900">Verifikasi</span>
             </div>
-            <!-- Tombol Koreksi Instan A / B / C / D / Kosong -->
-            <div class="grid grid-cols-5 gap-1.5">
-              <button type="button" onclick="setInspectedAnswer('A')" id="inspect-btn-A" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white hover:bg-indigo-600 hover:text-white transition">A</button>
-              <button type="button" onclick="setInspectedAnswer('B')" id="inspect-btn-B" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white hover:bg-indigo-600 hover:text-white transition">B</button>
-              <button type="button" onclick="setInspectedAnswer('C')" id="inspect-btn-C" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white hover:bg-indigo-600 hover:text-white transition">C</button>
-              <button type="button" onclick="setInspectedAnswer('D')" id="inspect-btn-D" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white hover:bg-indigo-600 hover:text-white transition">D</button>
-              <button type="button" onclick="setInspectedAnswer('')" id="inspect-btn-EMPTY" class="py-2 rounded-lg text-[10px] font-bold border border-slate-300 bg-slate-100 hover:bg-slate-600 hover:text-white transition">Kosong</button>
+            <canvas id="scanRowZoomCanvas" width="320" height="72" class="w-full h-16 rounded-lg border border-cyan-200 bg-white"></canvas>
+            <div class="grid grid-cols-5 gap-1">
+              <button type="button" id="inspect-btn-A" onclick="setInspectedAnswer('A')" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white text-slate-700">A</button>
+              <button type="button" id="inspect-btn-B" onclick="setInspectedAnswer('B')" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white text-slate-700">B</button>
+              <button type="button" id="inspect-btn-C" onclick="setInspectedAnswer('C')" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white text-slate-700">C</button>
+              <button type="button" id="inspect-btn-D" onclick="setInspectedAnswer('D')" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white text-slate-700">D</button>
+              <button type="button" id="inspect-btn-EMPTY" onclick="setInspectedAnswer('')" class="py-2 rounded-lg font-mono text-xs font-extrabold border border-slate-300 bg-white text-slate-700">-</button>
             </div>
           </div>
 
-          <!-- Pengaturan Kalibrasi Halus -->
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-                <i class="ph-duotone ph-sliders text-base text-indigo-600"></i>
-                <span>Kalibrasi & Validasi Ketat</span>
-              </div>
-              <label class="flex items-center gap-1.5 text-[11px] font-bold text-indigo-900 cursor-pointer select-none" title="Blokir simpan otomatis bila masih ada nomor ragu/ganda yang belum dicek">
-                <input type="checkbox" id="scanStrictMode" checked onchange="toggleScanStrictMode(this.checked)" class="rounded accent-indigo-600 w-3.5 h-3.5" />
-                <span>Mode Ketat</span>
-              </label>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
-                <span>Sensitivitas Silang (X)</span>
-                <span id="scanSensVal" class="font-mono font-bold text-indigo-700">60</span>
-              </div>
-              <input type="range" id="scanSensitivity" min="15" max="95" value="60" oninput="analyzeLjkCanvas()" class="w-full accent-indigo-600 cursor-pointer" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <div class="flex justify-between text-[10px] font-semibold text-slate-600 mb-1">
-                  <span>Jarak Kolom</span>
-                  <span id="scanGapVal" class="font-mono font-bold text-indigo-700">2.3</span>
-                </div>
-                <input type="range" id="scanColGap" min="1.0" max="4.0" step="0.1" value="2.3" oninput="analyzeLjkCanvas()" class="w-full accent-indigo-600 cursor-pointer" />
-              </div>
-              <div>
-                <div class="flex justify-between text-[10px] font-semibold text-slate-600 mb-1">
-                  <span>Area Baca</span>
-                  <span id="scanRadVal" class="font-mono font-bold text-indigo-700">10 px</span>
-                </div>
-                <input type="range" id="scanRadius" min="5" max="22" value="10" oninput="analyzeLjkCanvas()" class="w-full accent-indigo-600 cursor-pointer" />
-              </div>
-            </div>
+          <!-- Grid Hasil Scan -->
+          <div id="scanResultGrid" class="grid grid-cols-4 sm:grid-cols-5 gap-1.5 flex-1 content-start overflow-y-auto custom-scroll max-h-[36vh]">
+            <!-- Dirender oleh JS -->
           </div>
 
-          <!-- Ringkasan & Hasil Deteksi Per Nomor -->
-          <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2.5">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-extrabold text-slate-800">Hasil (<span id="scanDetectedSummary" class="font-mono text-emerald-700">0/40</span>)</span>
-              <span id="scanAmbiguousSummary" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">0 ragu</span>
-            </div>
-
-            <!-- Banner Peringatan Nomor Ragu/Ganda -->
-            <div id="scanFlagBanner" class="hidden p-2 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-900 flex items-center justify-between gap-2">
-              <span id="scanFlagBannerText" class="font-semibold leading-tight">Ada nomor ragu yang perlu dicek.</span>
-              <button type="button" onclick="jumpToNextFlaggedQuestion()" class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-[10px] shrink-0 transition">
-                Cek Sekarang
-              </button>
-            </div>
-
-            <div id="scanResultGrid" class="grid grid-cols-5 gap-1.5 max-h-48 overflow-y-auto custom-scroll p-0.5">
-              <div class="col-span-5 py-6 text-center text-[11px] text-slate-400">
-                Muat foto LJK untuk melihat hasil pembacaan otomatis.
-              </div>
-            </div>
-
-            <p class="text-[10px] text-slate-500 leading-snug">
-              * Klik kotak nomor di atas (atau ketuk langsung di foto) untuk <strong>zoom & koreksi manual</strong> nomor tersebut.
-            </p>
-
-            <div class="grid grid-cols-1 gap-2 pt-1">
-              <button type="button" onclick="applyScannedAnswers(false)" class="w-full py-2.5 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
-                <i class="ph-bold ph-check-circle text-sm"></i>
-                <span>Terapkan ke Siswa Ini</span>
-              </button>
-              <button type="button" onclick="applyScannedAnswers(true)" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs">
-                <i class="ph-bold ph-fast-forward-circle text-sm"></i>
-                <span>Terapkan & Lanjut Siswa Berikutnya</span>
-              </button>
-            </div>
+          <div class="pt-2 border-t border-slate-100 grid grid-cols-1 gap-2">
+            <button type="button" onclick="applyScannedAnswers(false)" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition shadow-xs">
+              Terapkan ke Siswa Ini
+            </button>
+            <button type="button" onclick="applyScannedAnswers(true)" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-xs">
+              Terapkan & Lanjut Siswa Berikutnya
+            </button>
           </div>
         </div>
       </div>
@@ -2587,13 +2530,89 @@
       updateRapidCursorDisplay();
       renderStudentLJK();
       const box = document.getElementById('rapidKeyboardBox');
-      if (box) box.focus();
+      if (box) {
+        box.focus();
+        if (box.value.length > qIdx) {
+          try { box.setSelectionRange(qIdx, qIdx + 1); } catch (e) {}
+        } else {
+          try { box.setSelectionRange(box.value.length, box.value.length); } catch (e) {}
+        }
+      }
+    }
+
+    function clearCurrentStudentAnswers() {
+      const s = appState.students[selectedStudentGlobalIndex];
+      if (!s) return;
+      const ds = getActiveDataset();
+      ds.studentAnswers[s.NO_PESERTA] = Array(MAX_QUESTIONS).fill('');
+      activeQuestionCursor = 0;
+      const box = document.getElementById('rapidKeyboardBox');
+      if (box) box.value = '';
+      saveToStorage();
+      updateBadges();
+      updateRapidCursorDisplay();
+      renderStudentLJK();
+      updateScoreCard();
+      renderStudentList();
+      showToast(`Jawaban ${s.NAMA} dikosongkan.`, 'info');
+    }
+
+    function initRapidKeyboardEvents() {
+      const box = document.getElementById('rapidKeyboardBox');
+      if (!box || box.dataset.rapidBound === '1') return;
+      box.dataset.rapidBound = '1';
+
+      // Hanya tangani Enter pada keydown agar tidak bentrok/dobel dengan keyboard HP (IME)
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          navigateFilteredStudent(1);
+        }
+      });
+
+      // Sinkronisasi tunggal berbasis event 'input' (100% anti-dobel di HP & Desktop)
+      box.addEventListener('input', () => {
+        const s = appState.students[selectedStudentGlobalIndex];
+        if (!s) return;
+        const ds = getActiveDataset();
+        const total = ds.jumlahSoal || 40;
+        const answers = getStudentAnswers(s);
+
+        const selEnd = box.selectionEnd || 0;
+        const raw = box.value.toUpperCase();
+        // Hanya terima A/B/C/D serta -/0/X untuk kosong (abaikan angka 1-9 agar mengetik nomor soal tidak dobel)
+        let cleaned = '';
+        for (let i = 0; i < raw.length && cleaned.length < total; i++) {
+          const ch = raw[i];
+          if (OPTIONS.includes(ch)) cleaned += ch;
+          else if (ch === '-' || ch === '0' || ch === 'X') cleaned += '-';
+        }
+
+        if (box.value !== cleaned) {
+          box.value = cleaned;
+          const nextPos = Math.min(selEnd, cleaned.length);
+          try { box.setSelectionRange(nextPos, nextPos); } catch (e) {}
+        }
+
+        for (let i = 0; i < total; i++) {
+          const ch = cleaned[i] || '';
+          answers[i] = OPTIONS.includes(ch) ? ch : '';
+        }
+
+        activeQuestionCursor = Math.min(total - 1, cleaned.length);
+        saveToStorage();
+        updateBadges();
+        updateRapidCursorDisplay();
+        renderStudentLJK();
+        updateScoreCard();
+        renderStudentList();
+      });
     }
 
     function renderStudentLJK() {
-      const s = appState.students[selectedStudentGlobalIndex];
       const grid = document.getElementById('studentLjkGrid');
-      if (!s || !grid) return;
+      const s = appState.students[selectedStudentGlobalIndex];
+      if (!grid || !s) return;
 
       const ds = getActiveDataset();
       const total = ds.jumlahSoal || 40;
@@ -2609,34 +2628,35 @@
         const start = c * 10;
         const end = Math.min(start + 10, total);
         html += `
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 overflow-hidden">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden">
             <div class="px-3 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] font-extrabold text-slate-700">
               <span>No. ${String(start + 1).padStart(2, '0')} – ${String(end).padStart(2, '0')}</span>
-              <span class="font-mono text-indigo-600">Kol ${c + 1}</span>
+              <span class="font-mono text-indigo-600">Kolom ${c + 1}</span>
             </div>
-            <div class="p-2 space-y-1.5">
+            <div class="p-2.5 space-y-1.5">
         `;
         for (let i = start; i < end; i++) {
           const ans = answers[i] || '';
           const key = ds.answerKey[i] || '';
-          const isCursor = i === activeQuestionCursor;
+          const isCur = i === activeQuestionCursor;
           html += `
-            <div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-xl border transition ${isCursor
-              ? 'bg-amber-50 border-amber-400 ring-1 ring-amber-300'
+            <div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-xl border transition ${isCur
+              ? 'bg-amber-50 border-amber-300 ring-1 ring-amber-300'
               : 'bg-white border-slate-100'}">
               <button type="button" onclick="selectQuestionCursor(${i})"
-                class="font-mono text-xs font-extrabold w-6 text-left ${isCursor ? 'text-amber-700' : 'text-slate-500 hover:text-indigo-600'}"
-                title="Pindah kursor ke No. ${i + 1}">
+                class="font-mono text-xs font-extrabold w-6 text-left ${isCur ? 'text-amber-700' : 'text-slate-500 hover:text-indigo-700'}"
+                title="Klik untuk memindahkan kursor ke No. ${i + 1}">
                 ${String(i + 1).padStart(2, '0')}
               </button>
-              <div class="flex items-center gap-1">
+              <div class="flex items-center gap-1.5">
                 ${OPTIONS.map(opt => {
-                  const chosen = ans === opt;
                   let btnCls = 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigo-50 hover:border-indigo-300';
-                  if (chosen) {
+                  if (ans === opt) {
                     if (!key) btnCls = 'bg-indigo-600 text-white border-indigo-700 shadow-xs';
-                    else if (opt === key) btnCls = 'bg-emerald-600 text-white border-emerald-700 shadow-xs';
+                    else if (ans === key) btnCls = 'bg-emerald-600 text-white border-emerald-700 shadow-xs';
                     else btnCls = 'bg-rose-600 text-white border-rose-700 shadow-xs';
+                  } else if (key === opt && ans && ans !== key) {
+                    btnCls = 'bg-emerald-50 text-emerald-700 border-emerald-400 ring-1 ring-emerald-300';
                   }
                   return `
                     <button type="button" onclick="setStudentAnswer(${i}, '${opt}')"
@@ -2661,8 +2681,9 @@
       const total = ds.jumlahSoal || 40;
       const answers = getStudentAnswers(s);
 
-      answers[qIdx] = answers[qIdx] === opt ? '' : opt;
-      activeQuestionCursor = Math.min(total - 1, qIdx + 1);
+      const isClearing = answers[qIdx] === opt;
+      answers[qIdx] = isClearing ? '' : opt;
+      activeQuestionCursor = isClearing ? qIdx : Math.min(total - 1, qIdx + 1);
 
       const box = document.getElementById('rapidKeyboardBox');
       if (box) {
@@ -2681,89 +2702,27 @@
       const s = appState.students[selectedStudentGlobalIndex];
       if (!s) return;
       const res = evaluateStudent(s);
+
       const elBenar = document.getElementById('scoreBenar');
       const elSalah = document.getElementById('scoreSalah');
       const elKosong = document.getElementById('scoreKosong');
       const elNilai = document.getElementById('scoreNilai');
+      const elNilaiBox = document.getElementById('scoreNilaiBox');
+
       if (elBenar) elBenar.textContent = res.benar;
       if (elSalah) elSalah.textContent = res.salah;
       if (elKosong) elKosong.textContent = res.kosong;
       if (elNilai) elNilai.textContent = res.hasAnyAnswer ? res.nilai : '0';
 
-      const box = document.getElementById('scoreNilaiBox');
-      if (box) {
-        box.className = !res.hasAnyAnswer
-          ? 'px-4 py-2 rounded-xl bg-indigo-900 text-white text-center min-w-[96px] shadow-md'
-          : (res.tuntas
-            ? 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-center min-w-[96px] shadow-md'
-            : 'px-4 py-2 rounded-xl bg-rose-600 text-white text-center min-w-[96px] shadow-md');
+      if (elNilaiBox) {
+        if (!res.hasAnyAnswer) {
+          elNilaiBox.className = 'px-4 py-2 rounded-xl bg-indigo-900 text-white text-center min-w-[96px] shadow-md';
+        } else if (res.tuntas) {
+          elNilaiBox.className = 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-center min-w-[96px] shadow-md';
+        } else {
+          elNilaiBox.className = 'px-4 py-2 rounded-xl bg-rose-600 text-white text-center min-w-[96px] shadow-md';
+        }
       }
-    }
-
-    function clearCurrentStudentAnswers() {
-      const s = appState.students[selectedStudentGlobalIndex];
-      if (!s) return;
-      const ds = getActiveDataset();
-      ds.studentAnswers[s.NO_PESERTA] = Array(MAX_QUESTIONS).fill('');
-      activeQuestionCursor = 0;
-      const box = document.getElementById('rapidKeyboardBox');
-      if (box) box.value = '';
-      saveToStorage();
-      updateBadges();
-      updateRapidCursorDisplay();
-      renderStudentLJK();
-      updateScoreCard();
-      renderStudentList();
-      showToast(`Jawaban ${s.NAMA} dikosongkan.`, 'info');
-    }
-
-    function initRapidKeyboardEvents() {
-      const box = document.getElementById('rapidKeyboardBox');
-      if (!box) return;
-
-      box.addEventListener('keydown', (e) => {
-        const s = appState.students[selectedStudentGlobalIndex];
-        if (!s) return;
-        const ds = getActiveDataset();
-        const total = ds.jumlahSoal || 40;
-        const answers = getStudentAnswers(s);
-        const key = e.key.toUpperCase();
-        const mapDigit = { '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
-
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          navigateFilteredStudent(1);
-          return;
-        }
-        if (e.key === 'Backspace') {
-          e.preventDefault();
-          if (activeQuestionCursor > 0 && answers[activeQuestionCursor] === '') {
-            activeQuestionCursor--;
-          }
-          answers[activeQuestionCursor] = '';
-          box.value = answers.slice(0, total).map(a => a || '-').join('').replace(/-+$/, '');
-          saveToStorage();
-          updateBadges();
-          updateRapidCursorDisplay();
-          renderStudentLJK();
-          updateScoreCard();
-          renderStudentList();
-          return;
-        }
-        if (OPTIONS.includes(key) || mapDigit[key] || key === '0' || key === '-' || key === 'X') {
-          e.preventDefault();
-          const val = OPTIONS.includes(key) ? key : (mapDigit[key] || '');
-          answers[activeQuestionCursor] = val;
-          if (activeQuestionCursor < total - 1) activeQuestionCursor++;
-          box.value = answers.slice(0, total).map(a => a || '-').join('').replace(/-+$/, '');
-          saveToStorage();
-          updateBadges();
-          updateRapidCursorDisplay();
-          renderStudentLJK();
-          updateScoreCard();
-          renderStudentList();
-        }
-      });
     }
 
     // =========================================================================
@@ -4486,7 +4445,7 @@
       if (activeQuestionCursor < activeCount - 1) {
         activeQuestionCursor++;
       } else {
-        showToast(`Selesai No. ${activeCount}! Klik "Simpan & Lanjut" untuk siswa berikutnya.`, 'success');
+        showToast(`Selesai No. ${activeCount}! Klik "Simpan Jawaban" atau "Siswa Berikutnya".`, 'success');
       }
 
       const box = document.getElementById('rapidKeyboardBox');
@@ -4501,6 +4460,19 @@
       updateScoreCard();
       renderStudentList();
       renderThumbPadState();
+    }
+
+    function thumbPadSaveAnswers() {
+      const s = appState.students[selectedStudentGlobalIndex];
+      if (!s) return;
+      saveToStorage();
+      updateBadges();
+      renderStudentLJK();
+      updateScoreCard();
+      renderStudentList();
+      renderThumbPadState();
+      const res = evaluateStudent(s);
+      showToast(`Jawaban ${s.NAMA} tersimpan! (Benar: ${res.benar}, Nilai: ${res.hasAnyAnswer ? res.nilai : 0})`, 'success');
     }
 
     function thumbPadUndo() {
