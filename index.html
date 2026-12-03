@@ -107,118 +107,103 @@
 <body class="text-slate-800 min-h-screen flex flex-col">
 
   <!-- ===================================================================== -->
-  <!-- HEADER UTAMA & TOOLBAR GLOBAL MAPEL/JENJANG                           -->
+  <!-- HEADER UTAMA & TOOLBAR GLOBAL MAPEL/JENJANG (RINGKAS & PROPORSIONAL)  -->
   <!-- ===================================================================== -->
-  <header class="bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-900 text-white shadow-xl sticky top-0 z-30 no-print border-b border-white/10">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 pb-3.5">
-      <!-- Baris Atas: Identitas Sekolah & Aksi Cepat -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-400 p-[1px] shadow-lg shrink-0">
-            <div class="w-full h-full rounded-2xl bg-slate-950/70 flex items-center justify-center">
-              <i class="ph-duotone ph-exam text-2xl text-amber-300"></i>
+  <header class="bg-gradient-to-r from-slate-950 via-indigo-950 to-blue-900 text-white shadow-lg sticky top-0 z-30 no-print border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 space-y-2">
+      <!-- Baris 1: Identitas Sekolah, Dropdown Mapel/Jenjang Ringkas, & Aksi -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-400 p-[1px] shadow shrink-0">
+            <div class="w-full h-full rounded-xl bg-slate-950/75 flex items-center justify-center">
+              <i class="ph-duotone ph-exam text-lg text-amber-300"></i>
             </div>
           </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight text-white">
-                Koreksi LJK PSAS — SMP Negeri 4 Ciamis
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight text-white truncate">
+                Koreksi LJK PSAS — SMPN 4 Ciamis
               </h1>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">
-                TP 2026/2027
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                2026/2027
               </span>
-              <span id="headerSoalBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-400/20 text-sky-200 border border-sky-300/30 font-mono">
+              <span id="headerSoalBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-400/20 text-sky-200 border border-sky-300/30 font-mono">
                 40 Soal
               </span>
             </div>
-            <div id="saveIndicator" class="text-[11px] text-indigo-200 flex items-center gap-1.5 mt-0.5">
-              <i class="ph-fill ph-cloud-check text-sm text-emerald-300"></i>
-              <span>Tersimpan Otomatis (localStorage)</span>
+            <div id="saveIndicator" class="text-[10px] text-indigo-200/90 flex items-center gap-1">
+              <i class="ph-fill ph-cloud-check text-xs text-emerald-300"></i>
+              <span>Tersimpan Otomatis</span>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="openImportModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition flex items-center gap-1.5" title="Impor CSV Peserta atau Cadangkan/Pulihkan JSON">
-            <i class="ph-bold ph-database text-sm text-sky-300"></i>
-            <span>Data & Cadangan</span>
+        <!-- Dropdown Mapel & Jenjang + Tombol Aksi Ringkas -->
+        <div class="flex flex-wrap items-center gap-1.5 flex-1 justify-end">
+          <select id="headerMapelSelect" onchange="handleMapelChange(this.value)" title="Mata Pelajaran Berbasis Kertas" class="max-w-[230px] sm:max-w-[260px] w-full sm:w-auto px-2.5 py-1.5 rounded-lg bg-white text-slate-900 font-bold text-xs shadow-xs focus:ring-2 focus:ring-sky-400 outline-none">
+            <option value="IPS">IPS (Kamis • 07.30-09.00)</option>
+            <option value="PJOK">PJOK (Kamis • 09.45-10.45)</option>
+            <option value="INFORMATIKA">INFORMATIKA (Kamis • 11.00-12.00)</option>
+            <option value="MATEMATIKA">MATEMATIKA (Jum'at • 07.30-09.30)</option>
+            <option value="SENI_BUDAYA">SENI BUDAYA (Jum'at • 10.15-11.15)</option>
+          </select>
+
+          <select id="headerJenjangSelect" onchange="handleJenjangChange(this.value)" title="Jenjang Aktif" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 font-bold text-xs shadow-xs focus:ring-2 focus:ring-sky-400 outline-none">
+            <option value="9">Kelas 9 (224)</option>
+            <option value="8">Kelas 8 (221)</option>
+            <option value="7">Kelas 7 (224)</option>
+          </select>
+
+          <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/45 border border-white/10 text-[11px]">
+            <i class="ph-duotone ph-calendar-blank text-amber-300 text-sm"></i>
+            <span id="headerJadwalTanggal" class="font-semibold text-white">Kamis, 03/12/2026</span>
+            <span class="text-white/30">•</span>
+            <span id="headerJadwalWaktu" class="text-indigo-200 font-mono text-[10px]">07.30 - 09.00</span>
+          </div>
+
+          <button type="button" onclick="openImportModal()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition flex items-center gap-1" title="Impor CSV Peserta atau Cadangkan/Pulihkan JSON">
+            <i class="ph-bold ph-database text-xs text-sky-300"></i>
+            <span class="hidden sm:inline">Data</span>
           </button>
-          <button type="button" onclick="backupJSON()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/90 hover:bg-emerald-500 text-white border border-emerald-300/30 shadow-sm transition flex items-center gap-1.5" title="Unduh Cadangan JSON Seluruh Mapel">
-            <i class="ph-bold ph-download-simple text-sm"></i>
-            <span>Backup JSON</span>
+          <button type="button" onclick="backupJSON()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-500/90 hover:bg-emerald-500 text-white border border-emerald-300/30 transition flex items-center gap-1" title="Unduh Cadangan JSON Seluruh Mapel">
+            <i class="ph-bold ph-download-simple text-xs"></i>
+            <span class="hidden sm:inline">Backup</span>
           </button>
-          <button type="button" onclick="confirmResetAll()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/85 hover:bg-rose-500 text-white border border-rose-300/30 transition flex items-center gap-1.5" title="Reset Jawaban & Kunci Mapel Aktif">
-            <i class="ph-bold ph-trash text-sm"></i>
-            <span>Reset Mapel</span>
+          <button type="button" onclick="confirmResetAll()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-rose-500/85 hover:bg-rose-500 text-white border border-rose-300/30 transition flex items-center gap-1" title="Reset Jawaban & Kunci Mapel Aktif">
+            <i class="ph-bold ph-trash text-xs"></i>
+            <span class="hidden sm:inline">Reset</span>
           </button>
         </div>
       </div>
 
-      <!-- Toolbar Global: Dropdown Mapel Berbasis Kertas & Pemilih Jenjang -->
-      <div class="mt-3.5 p-3 rounded-2xl glass-panel border border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
-          <div class="flex-1 min-w-[240px]">
-            <label for="headerMapelSelect" class="block text-[10px] font-bold uppercase tracking-wider text-indigo-200 mb-1">
-              <i class="ph-fill ph-book-open-text mr-1 text-amber-300"></i> Mata Pelajaran Berbasis Kertas
-            </label>
-            <select id="headerMapelSelect" onchange="handleMapelChange(this.value)" class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm shadow-sm focus:ring-2 focus:ring-sky-400 outline-none">
-              <option value="IPS">ILMU PENGETAHUAN SOSIAL (Kamis, 03/12 • 07.30-09.00)</option>
-              <option value="PJOK">PJOK (Kamis, 03/12 • 09.45-10.45)</option>
-              <option value="INFORMATIKA">INFORMATIKA (Kamis, 03/12 • 11.00-12.00)</option>
-              <option value="MATEMATIKA">MATEMATIKA (Jum'at, 04/12 • 07.30-09.30)</option>
-              <option value="SENI_BUDAYA">SENI BUDAYA (Jum'at, 04/12 • 10.15-11.15)</option>
-            </select>
-          </div>
+      <!-- Baris 2: Navigasi 3 Tab + Indikator Progres Ringkas -->
+      <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+        <nav class="flex items-center gap-1.5 overflow-x-auto">
+          <button type="button" id="tab-btn-kunci" onclick="switchTab('kunci')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap bg-white text-indigo-900 shadow-sm">
+            <i class="ph-bold ph-key text-sm"></i>
+            <span>1. Kunci</span>
+            <span id="badge-kunci-count" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-indigo-100 text-indigo-900">0/40</span>
+          </button>
+          <button type="button" id="tab-btn-koreksi" onclick="switchTab('koreksi')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap text-indigo-100 hover:bg-white/10">
+            <i class="ph-bold ph-check-square-offset text-sm"></i>
+            <span>2. Koreksi LJK</span>
+            <span id="badge-koreksi-count" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/15 text-white">0/224</span>
+          </button>
+          <button type="button" id="tab-btn-rekap" onclick="switchTab('rekap')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap text-indigo-100 hover:bg-white/10">
+            <i class="ph-bold ph-chart-line-up text-sm"></i>
+            <span>3. Rekap & Analisis</span>
+          </button>
+        </nav>
 
-          <div class="sm:w-56">
-            <label for="headerJenjangSelect" class="block text-[10px] font-bold uppercase tracking-wider text-indigo-200 mb-1">
-              <i class="ph-fill ph-users-three mr-1 text-sky-300"></i> Jenjang Aktif
-            </label>
-            <select id="headerJenjangSelect" onchange="handleJenjangChange(this.value)" class="w-full px-3.5 py-2 rounded-xl bg-white text-slate-900 font-bold text-xs sm:text-sm shadow-sm focus:ring-2 focus:ring-sky-400 outline-none">
-              <option value="9">Kelas 9 (224 Siswa)</option>
-              <option value="8">Kelas 8 (221 Siswa)</option>
-              <option value="7">Kelas 7 (224 Siswa)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Ringkasan Jadwal & Progres Mapel Aktif -->
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <div class="px-3.5 py-2 rounded-xl bg-slate-950/45 border border-white/10 flex items-center gap-2.5">
-            <i class="ph-duotone ph-calendar-blank text-amber-300 text-lg"></i>
-            <div>
-              <div id="headerJadwalTanggal" class="font-bold text-white leading-tight">Kamis, 03/12/2026</div>
-              <div id="headerJadwalWaktu" class="text-[11px] text-indigo-200 font-mono">07.30 - 09.00 (Jam ke-1)</div>
-            </div>
-          </div>
-          <div class="px-3 py-2 rounded-xl bg-slate-950/45 border border-white/10 text-center min-w-[72px]">
-            <div class="text-[10px] text-indigo-200 uppercase font-bold">Kunci</div>
-            <div id="headerKeyStatus" class="font-mono font-extrabold text-amber-300">0/40</div>
-          </div>
-          <div class="px-3 py-2 rounded-xl bg-slate-950/45 border border-white/10 text-center min-w-[84px]">
-            <div class="text-[10px] text-indigo-200 uppercase font-bold">Dikoreksi</div>
-            <div id="headerProgressStatus" class="font-mono font-extrabold text-emerald-300">0/224</div>
-          </div>
+        <div class="hidden md:flex items-center gap-2 text-[11px] shrink-0">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-950/40 border border-white/10 text-indigo-200">
+            Kunci: <strong id="headerKeyStatus" class="font-mono text-amber-300">0/40</strong>
+          </span>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-950/40 border border-white/10 text-indigo-200">
+            Dikoreksi: <strong id="headerProgressStatus" class="font-mono text-emerald-300">0/224</strong>
+          </span>
         </div>
       </div>
-
-      <!-- Navigasi 3 Tab Utama -->
-      <nav class="flex gap-2 mt-3.5 pt-3 border-t border-white/10 overflow-x-auto">
-        <button type="button" id="tab-btn-kunci" onclick="switchTab('kunci')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap bg-white text-indigo-900 shadow-md">
-          <i class="ph-bold ph-key text-base"></i>
-          <span>1. Pengaturan & Kunci</span>
-          <span id="badge-kunci-count" class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-indigo-100 text-indigo-900">0/40</span>
-        </button>
-        <button type="button" id="tab-btn-koreksi" onclick="switchTab('koreksi')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap text-indigo-100 hover:bg-white/10">
-          <i class="ph-bold ph-check-square-offset text-base"></i>
-          <span>2. Koreksi Cepat LJK</span>
-          <span id="badge-koreksi-count" class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/15 text-white">0/224</span>
-        </button>
-        <button type="button" id="tab-btn-rekap" onclick="switchTab('rekap')" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap text-indigo-100 hover:bg-white/10">
-          <i class="ph-bold ph-chart-line-up text-base"></i>
-          <span>3. Rekap & Analisis Lengkap</span>
-        </button>
-      </nav>
     </div>
   </header>
 
@@ -362,7 +347,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
         <!-- PANEL KIRI: DAFTAR SISWA & FILTER -->
-        <aside class="lg:col-span-4 xl:col-span-3 card-elevated rounded-2xl overflow-hidden flex flex-col max-h-[calc(100vh-190px)] lg:sticky lg:top-[175px]">
+        <aside class="lg:col-span-4 xl:col-span-3 card-elevated rounded-2xl overflow-hidden flex flex-col max-h-[calc(100vh-128px)] lg:sticky lg:top-[112px]">
           <div class="p-3.5 bg-gradient-to-b from-slate-50 to-white border-b border-slate-200 space-y-2.5">
             <!-- Progres Bar Mini -->
             <div>
@@ -447,55 +432,62 @@
                   <div id="scoreKosong" class="text-lg font-mono font-extrabold text-slate-700">40</div>
                 </div>
                 <div id="scoreNilaiBox" class="px-4 py-2 rounded-xl bg-indigo-900 text-white text-center min-w-[96px] shadow-md">
-                  <div class="text-[10px] font-bold uppercase text-indigo-200">NILAI</div>
-                  <div id="scoreNilai" class="text-2xl font-mono font-extrabold leading-tight">0</div>
+                  <div class="text-[10px] font-bold uppercase text-indigo-200">Nilai Akhir</div>
+                  <div id="scoreNilai" class="text-xl font-mono font-extrabold leading-tight">0</div>
                 </div>
               </div>
             </div>
 
-            <!-- Baris Mode Ketik Cepat Keyboard & Navigasi -->
-            <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-2">
-                <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 shrink-0 shadow-xs">
-                  <i class="ph-fill ph-lightning text-amber-500 text-base"></i>
-                  <span class="text-xs font-bold">Kursor No: <span id="rapidCursorNum" class="font-mono text-sm font-extrabold text-indigo-950">01</span></span>
+            <!-- Baris Mode Ketik Cepat Keyboard, Navigasi, & 4 Mode Koreksi Proporsional -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 space-y-2.5">
+              <!-- Baris 1: Kursor + Input Ketik Cepat + Navigasi Siswa -->
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <div class="flex items-center gap-2 flex-1 min-w-0">
+                  <div class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 shrink-0">
+                    <i class="ph-fill ph-lightning text-amber-500 text-sm"></i>
+                    <span class="text-xs font-bold">No: <span id="rapidCursorNum" class="font-mono text-sm font-extrabold text-indigo-950">01</span></span>
+                  </div>
+                  <input
+                    type="text"
+                    id="rapidKeyboardBox"
+                    autocomplete="off"
+                    placeholder="Ketik A/B/C/D (atau 1/2/3/4), 0=Kosong, Enter=Next..."
+                    class="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-indigo-200 focus:border-indigo-600 bg-indigo-50/30 focus:bg-white text-xs sm:text-sm font-mono uppercase tracking-wider outline-none transition"
+                  />
                 </div>
-                <input
-                  type="text"
-                  id="rapidKeyboardBox"
-                  autocomplete="off"
-                  placeholder="Klik di sini lalu ketik A/B/C/D (atau 1/2/3/4), 0=Kosong, Enter=Siswa Berikutnya..."
-                  class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-indigo-200 focus:border-indigo-600 bg-indigo-50/30 focus:bg-white text-xs sm:text-sm font-mono uppercase tracking-wider outline-none transition"
-                />
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="navigateFilteredStudent(-1)" class="flex-1 sm:flex-none px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center justify-center gap-1" title="Siswa Sebelumnya">
+                    <i class="ph-bold ph-caret-left"></i>
+                    <span>Prev</span>
+                  </button>
+                  <button type="button" onclick="navigateFilteredStudent(1)" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-700 to-blue-700 hover:from-indigo-800 hover:to-blue-800 text-white text-xs font-bold transition flex items-center justify-center gap-1 shadow-xs" title="Simpan & Lanjut Siswa Berikutnya (Enter)">
+                    <span>Next</span>
+                    <i class="ph-bold ph-caret-right"></i>
+                  </button>
+                  <button type="button" onclick="clearCurrentStudentAnswers()" class="px-2.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 transition flex items-center justify-center" title="Kosongkan Jawaban Siswa Ini">
+                    <i class="ph-bold ph-eraser text-sm"></i>
+                  </button>
+                </div>
               </div>
 
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="openThumbPadModal()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm" title="Mode HP 1-Tangan: Tombol A/B/C/D besar + bunyi sinkron tiap 10 soal">
-                  <i class="ph-bold ph-device-mobile text-sm"></i>
-                  <span>Mode Jempol HP</span>
+              <!-- Baris 2: 4 Mode Koreksi Cepat dalam Grid Proporsional (2x2 di HP, 4x1 di Desktop) -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" onclick="openThumbPadModal()" class="w-full px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-xs" title="Mode HP 1-Tangan: Tombol A/B/C/D besar + bunyi sinkron tiap 10 soal">
+                  <i class="ph-bold ph-device-mobile text-sm shrink-0"></i>
+                  <span class="truncate">Mode Jempol HP</span>
                 </button>
-                <button type="button" id="btnVoiceInput" onclick="toggleVoiceInput()" class="px-3 py-2.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold transition flex items-center gap-1.5" title="Dikte jawaban lewat mikrofon (ucapkan A/B/C/D atau 1/2/3/4)">
-                  <i class="ph-bold ph-microphone text-sm"></i>
-                  <span id="btnVoiceLabel">Dikte Suara</span>
+                <button type="button" id="btnVoiceInput" onclick="toggleVoiceInput()" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold transition flex items-center justify-center gap-1.5" title="Dikte jawaban lewat mikrofon (ucapkan A/B/C/D atau 1/2/3/4)">
+                  <i class="ph-bold ph-microphone text-sm shrink-0"></i>
+                  <span id="btnVoiceLabel" class="truncate">Dikte Suara</span>
                 </button>
-                <button type="button" onclick="fillWithAnswerKey()" class="px-3 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition flex items-center gap-1.5" title="Isi semua sesuai kunci, lalu cukup ubah nomor yang salah saja">
-                  <i class="ph-bold ph-magic-wand text-sm"></i>
-                  <span>Isi Benar Semua</span>
+                <button type="button" onclick="fillWithAnswerKey()" class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold transition flex items-center justify-center gap-1.5" title="Isi semua sesuai kunci, lalu cukup ubah nomor yang salah saja">
+                  <i class="ph-bold ph-magic-wand text-sm shrink-0"></i>
+                  <span class="truncate">Isi Benar Semua</span>
                 </button>
-                <button type="button" onclick="openScanModal()" class="px-3 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center gap-1.5" title="Scan Foto LJK Siswa via Kamera atau Unggah Gambar">
-                  <i class="ph-bold ph-camera text-sm"></i>
-                  <span class="hidden sm:inline">Scan</span>
-                </button>
-                <button type="button" onclick="navigateFilteredStudent(-1)" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1" title="Siswa Sebelumnya">
-                  <i class="ph-bold ph-caret-left"></i>
-                  <span>Prev</span>
-                </button>
-                <button type="button" onclick="navigateFilteredStudent(1)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-700 to-blue-700 hover:from-indigo-800 hover:to-blue-800 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm" title="Simpan & Lanjut Siswa Berikutnya (Enter)">
-                  <span>Next</span>
-                  <i class="ph-bold ph-caret-right"></i>
-                </button>
-                <button type="button" onclick="clearCurrentStudentAnswers()" class="p-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-600 transition" title="Kosongkan Jawaban Siswa Ini">
-                  <i class="ph-bold ph-eraser text-base"></i>
+                <button type="button" onclick="openScanModal()" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center justify-center gap-1.5" title="Scan Foto LJK Siswa via Kamera atau Unggah Gambar">
+                  <i class="ph-bold ph-camera text-sm shrink-0"></i>
+                  <span class="truncate">Scan Foto LJK</span>
                 </button>
               </div>
             </div>
@@ -2249,10 +2241,10 @@
         if (!sec || !btn) return;
         if (t === tabName) {
           sec.classList.remove('hidden');
-          btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap bg-white text-indigo-900 shadow-md';
+          btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap bg-white text-indigo-900 shadow-sm';
         } else {
           sec.classList.add('hidden');
-          btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition whitespace-nowrap text-indigo-100 hover:bg-white/10';
+          btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap text-indigo-100 hover:bg-white/10';
         }
       });
 
@@ -2689,10 +2681,14 @@
       const s = appState.students[selectedStudentGlobalIndex];
       if (!s) return;
       const res = evaluateStudent(s);
-      document.getElementById('scoreBenar').textContent = res.benar;
-      document.getElementById('scoreSalah').textContent = res.salah;
-      document.getElementById('scoreKosong').textContent = res.kosong;
-      document.getElementById('scoreNilai').textContent = res.hasAnyAnswer ? res.nilai : '0';
+      const elBenar = document.getElementById('scoreBenar');
+      const elSalah = document.getElementById('scoreSalah');
+      const elKosong = document.getElementById('scoreKosong');
+      const elNilai = document.getElementById('scoreNilai');
+      if (elBenar) elBenar.textContent = res.benar;
+      if (elSalah) elSalah.textContent = res.salah;
+      if (elKosong) elKosong.textContent = res.kosong;
+      if (elNilai) elNilai.textContent = res.hasAnyAnswer ? res.nilai : '0';
 
       const box = document.getElementById('scoreNilaiBox');
       if (box) {
@@ -4551,12 +4547,12 @@
       const lblTp = document.getElementById('tpVoiceLabel');
 
       if (voiceState.listening) {
-        if (btnMain) btnMain.className = 'px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1.5 animate-pulse shadow-sm';
+        if (btnMain) btnMain.className = 'w-full px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 animate-pulse shadow-xs';
         if (lblMain) lblMain.textContent = 'Mendengar...';
         if (btnTp) btnTp.className = 'py-3 rounded-xl bg-rose-600 text-white text-xs font-bold flex items-center justify-center gap-1 animate-pulse transition';
         if (lblTp) lblTp.textContent = 'Stop';
       } else {
-        if (btnMain) btnMain.className = 'px-3 py-2.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold transition flex items-center gap-1.5';
+        if (btnMain) btnMain.className = 'w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold transition flex items-center justify-center gap-1.5';
         if (lblMain) lblMain.textContent = 'Dikte Suara';
         if (btnTp) btnTp.className = 'py-3 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold flex items-center justify-center gap-1 transition';
         if (lblTp) lblTp.textContent = 'Suara';
